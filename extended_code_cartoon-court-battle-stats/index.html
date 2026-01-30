@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cartoon Court Battle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Nunito', 'sans-serif'], // Rounded, friendly font
+            },
+            colors: {
+              'toon-cream': '#FFFDF5',
+              'toon-border': '#E6D2B5',
+              'toon-brown': '#7A4B3A',
+              'toon-brown-dark': '#5D3A2D',
+              'toon-pink': '#FF8FAB',
+              'toon-pink-dark': '#FB6F92',
+              'toon-blue': '#8BE0FF',
+              'toon-blue-dark': '#3AA8D6',
+            },
+            boxShadow: {
+              'toon': '0 6px 0 0 rgba(214, 188, 150, 1)',
+              'toon-sm': '0 3px 0 0 rgba(0,0,0,0.1)',
+              'inner-soft': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.05)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #f3f4f6;
+      }
+      /* Dot pattern background for the card */
+      .bg-dot-pattern {
+        background-image: radial-gradient(#E5E7EB 2px, transparent 2px);
+        background-size: 20px 20px;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "framer-motion": "https://esm.sh/framer-motion@^12.29.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

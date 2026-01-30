@@ -1,0 +1,110 @@
+/* Public lobby (公共大厅) styles */
+
+/* Public mode = existing message list layout */
+.messages-container.mode-public .message {
+    display: flex;
+    margin-bottom: 16px;
+    max-width: 70%;
+}
+
+.messages-container.mode-public .message.sent {
+    margin-left: auto;
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--wood-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+.message.sent .message-avatar {
+    background: #2e7d32;
+}
+
+.message-content {
+    margin: 0 10px;
+}
+
+.message-sender {
+    font-size: 12px;
+    color: #6d5a52;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.message.sent .message-sender {
+    text-align: right;
+}
+
+.message-bubble {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: #fff;
+    color: #2b1b13;
+    border: 2px solid rgba(139, 69, 19, 0.14);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    font-size: 14px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.message.sent .message-bubble {
+    background: #E3F2FD;
+    border-color: rgba(129, 212, 250, 0.8);
+}
+
+.message-time {
+    font-size: 11px;
+    color: #9b8d86;
+    margin-top: 4px;
+}
+
+.message.sent .message-time {
+    text-align: right;
+}
+
+.message-bubble .msg-text {
+    white-space: pre-wrap;
+}
+
+.message-bubble .msg-image {
+    max-width: 260px;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    margin-top: 6px;
+}
+
+.message-bubble .msg-image:first-child {
+    margin-top: 0;
+}
+
+.system-message {
+    text-align: center;
+    margin: 10px 0;
+    font-size: 12px;
+    color: #9b8d86;
+}
+
+/* Public lobby UI tweaks */
+.public-active .bottom-bar .progress-container {
+    display: none;
+}
+
+.public-active .bottom-bar .btn-peace {
+    display: none;
+}
+
+.public-active .bottom-bar .control-btns {
+    margin-left: auto;
+}
+

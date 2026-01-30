@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情感法庭</title>
+    <link rel="stylesheet" href="/static/base.css">
+    <link rel="stylesheet" href="/static/public.css">
+    <link rel="stylesheet" href="/static/court.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        // External share base URL (NAT), used for generating share links.
+        // Keep this easy to remove/change later.
+        window.SHARE_BASE_URL = "http://223.109.141.102:6008";
+        window.AI_USER_ID = "ai_judge";
+    </script>
+</head>
+<body>
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h2>进入法庭</h2>
+            <input type="text" id="nameInput" placeholder="输入你的名字" maxlength="20">
+            <button onclick="joinChat()">进入</button>
+            <div class="connect-info" id="connectInfo" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div class="sidebar court-sidebar">
+        <div class="sidebar-wood">
+            <div class="logo-area">⚖️ 情感法庭</div>
+            <button class="nav-btn action-btn-large" onclick="newSession()" type="button" title="New session">➕ 新建法庭</button>
+            <div class="my-info" id="myInfo">Not connected</div>
+            <div class="my-hash" id="myHash"></div>
+        </div>
+        <div class="user-list" id="sessionList"></div>
+    </div>
+
+    <div class="main-content">
+        <div class="judge-seat">
+            <div class="judge-card">
+                <div class="judge-avatar">AI</div>
+                <div class="judge-text">
+                    <h2>AI 法官</h2>
+                    <p>“理智占优，但我也看到了爱的底色。”</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-header">
+            <h3 id="chatTitle">公共大厅</h3>
+        </div>
+
+        <div class="messages-container mode-public" id="messagesContainer"></div>
+
+        <div class="bottom-bar">
+            <div class="progress-container" aria-hidden="true">
+                <span class="gavel">🔨</span>
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="composer">
+                <div class="attachments" id="attachments" style="display:none;"></div>
+                <div class="composer-row">
+                    <button class="attach-btn" onclick="openImagePicker()" title="Add image" type="button">📎</button>
+                    <input type="file" id="imageInput" accept="image/*" multiple style="display:none;">
+                    <textarea id="messageInput" placeholder="输入证词..." rows="1"></textarea>
+                </div>
+            </div>
+
+            <div class="control-btns">
+                <button class="c-btn btn-evidence send-btn" onclick="sendMessage()" type="button">📄 提交证据</button>
+                <button class="c-btn btn-peace" onclick="concedeCase()" type="button">🤝 我认可对方</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+/* Court (法庭) styles */
+
+/* Court background (only for dm/court mode) */
+.court-active .main-content {
+    position: relative;
+}
+
+.court-active .main-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* background: url("/static/assets/court/background.png") center/cover no-repeat; */
+    opacity: 0.38;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.court-active .main-content > * {
+    position: relative;
+    z-index: 1;
+}
+
+.judge-seat {
+    display: none; /* only show in court mode (DM) */
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.court-active .judge-seat {
+    display: flex;
+}
+
+.judge-card {
+    background: var(--card-bg);
+    border: 4px solid var(--wood-dark);
+    border-radius: 20px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+    position: relative;
+}
+
+.judge-card::after {
+    content: "🌿";
+    position: absolute;
+    top: -14px;
+    right: -10px;
+    font-size: 22px;
+}
+
+.judge-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid var(--wood-light);
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: var(--wood-dark);
+}
+
+.court-active .judge-avatar {
+    background: url("/static/assets/court/judge.png") center/cover no-repeat;
+    border-color: var(--wood-dark);
+    text-indent: -9999px;
+    overflow: hidden;
+}
+
+.judge-text h2 {
+    font-size: 1.0rem;
+    color: var(--wood-dark);
+}
+
+.judge-text p {
+    font-size: 0.80rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+/* Court mode = DM layout rendered inside messagesContainer */
+.messages-container.mode-court {
+    background: rgba(255, 248, 231, 0.82);
+    padding: 14px;
+    overflow: hidden; /* Container itself doesn't scroll */
+}
+
+/* Court room - main 3-column layout */
+.messages-container.mode-court .court-room {
+    display: flex;
+    height: 100%;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+/* Side panels - left and right */
+.messages-container.mode-court .side-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+}
+
+.messages-container.mode-court .side-panel .user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 4px 6px;
+    flex-shrink: 0;
+}
+
+.messages-container.mode-court .side-panel .user-info.right {
+    justify-content: flex-end;
+    flex-direction: row-reverse;
+}
+
+/* Scrollable bubble container */
+.messages-container.mode-court .bubbles-scroll {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 6px;
+    min-height: 0;
+}
+
+/* Center stage - contains top (chart) and bottom (AI) */
+.messages-container.mode-court .center-stage {
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+}
+
+/* Center top - Cartoon Court Card */
+.messages-container.mode-court .center-top {
+    flex-shrink: 0;
+    position: relative;
+    width: 240px;
+    margin: 0 auto;
+    padding-top: 24px;
+}
+
+.messages-container.mode-court .court-card {
+    position: relative;
+    background: #FFFDF5;
+    border: 4px solid #E6D2B5;
+    border-radius: 1.5rem;
+    padding: 10px 14px 12px;
+    box-shadow: 0 5px 0 0 rgba(214, 188, 150, 1);
+    background-image: radial-gradient(#E5E7EB 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+    overflow: visible;
+    animation: courtCardEntry 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+}
+
+@keyframes courtCardEntry {
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Floating Round Header */
+.messages-container.mode-court .round-pill {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    background: #7A4B3A;
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 999px;
+    box-shadow: 0 3px 0 #5D3A2D;
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    animation: roundPillEntry 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
+    opacity: 0;
+    cursor: default;
+    transition: transform 0.2s;
+}
+
+.messages-container.mode-court .round-pill:hover {
+    transform: translateX(-50%) scale(1.05);
+}
+
+@keyframes roundPillEntry {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.messages-container.mode-court .round-pill .round-label {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: #D6BCA0;
+    text-transform: uppercase;
+}
+
+.messages-container.mode-court .round-pill .round-number {
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+/* Donut Chart Container */
+.messages-container.mode-court .donut-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 6px auto 8px;
+}
+
+.messages-container.mode-court .donut-ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #fff;
+    padding: 8px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    animation: donutEntry 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+    opacity: 0;
+    transform: rotate(-180deg) scale(0);
+}
+
+@keyframes donutEntry {
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+}
+
+.messages-container.mode-court .donut-chart {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.messages-container.mode-court .donut-chart::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.05) 0%, rgba(255,255,255,0.2) 100%);
+    pointer-events: none;
+}
+
+/* VS Circle in center */
+.messages-container.mode-court .vs-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    border: 3px solid #fff;
+    z-index: 10;
+    animation: vsEntry 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s forwards;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+}
+
+@keyframes vsEntry {
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.messages-container.mode-court .vs-center span {
+    font-weight: 900;
+    font-size: 14px;
+    font-style: italic;
+    color: #ccc;
+    padding-right: 1px;
+}
+
+/* Stats Row */
+.messages-container.mode-court .stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 8px;
+}
+
+.messages-container.mode-court .stat-item {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.messages-container.mode-court .stat-item.left {
+    align-items: flex-start;
+}
+
+.messages-container.mode-court .stat-item.right {
+    align-items: flex-end;
+}
+
+.messages-container.mode-court .stat-item .stat-blob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    filter: blur(20px);
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.messages-container.mode-court .stat-item.left .stat-blob {
+    background: #8BE0FF;
+}
+
+.messages-container.mode-court .stat-item.right .stat-blob {
+    background: #FF8FAB;
+}
+
+.messages-container.mode-court .stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: -2px;
+}
+
+.messages-container.mode-court .stat-item.left .stat-label {
+    color: rgba(58, 168, 214, 0.6);
+    margin-left: 2px;
+}
+
+.messages-container.mode-court .stat-item.right .stat-label {
+    color: rgba(251, 111, 146, 0.6);
+    margin-right: 2px;
+}
+
+.messages-container.mode-court .stat-value {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+    transition: all 0.3s ease;
+}
+
+.messages-container.mode-court .stat-item.left .stat-value {
+    color: #3AA8D6;
+}
+
+.messages-container.mode-court .stat-item.right .stat-value {
+    color: #FB6F92;
+}
+
+/* Floating Decorative Particles */
+.messages-container.mode-court .particle {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.messages-container.mode-court .particle-1 {
+    right: -20px;
+    top: 30px;
+    color: #8BE0FF;
+    animation: particleFloat1 4s ease-in-out infinite;
+}
+
+.messages-container.mode-court .particle-2 {
+    left: -16px;
+    bottom: 40px;
+    color: #FF8FAB;
+    font-size: 24px;
+    animation: particleFloat2 5s ease-in-out 1s infinite;
+}
+
+@keyframes particleFloat1 {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(10deg);
+    }
+}
+
+@keyframes particleFloat2 {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(8px) rotate(-10deg);
+    }
+}
+
+/* Center bottom - wider box with AI content */
+.messages-container.mode-court .center-bottom {
+    flex: 1;
+    background: #FFF8E7;
+    border: 4px solid var(--wood-light);
+    border-radius: 20px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: inset 0 0 20px rgba(139, 69, 19, 0.10);
+    min-height: 0;
+    overflow: hidden;
+}
+
+.messages-container.mode-court .judge-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--wood-dark);
+    text-align: center;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+.messages-container.mode-court .judge-content {
+    flex: 1;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #5D4037;
+    padding-right: 4px;
+}
+
+.messages-container.mode-court .judge-content h2,
+.messages-container.mode-court .judge-content h3,
+.messages-container.mode-court .judge-content h4 {
+    margin: 8px 0 4px;
+    color: var(--wood-dark);
+}
+
+.messages-container.mode-court .judge-content h2 { font-size: 15px; }
+.messages-container.mode-court .judge-content h3 { font-size: 14px; }
+.messages-container.mode-court .judge-content h4 { font-size: 13px; }
+
+.messages-container.mode-court .judge-content strong {
+    color: #8B4513;
+}
+
+.messages-container.mode-court .judge-content em {
+    color: #888;
+}
+
+.messages-container.mode-court .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.10);
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: var(--wood-dark);
+    flex-shrink: 0;
+}
+
+.messages-container.mode-court .bubble {
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: 2px solid rgba(139, 69, 19, 0.08);
+    background: #fff;
+}
+
+.messages-container.mode-court .bubble.left {
+    background-color: var(--red-bubble);
+    border-color: var(--red-border);
+    border-bottom-left-radius: 3px;
+    align-self: flex-start;
+}
+
+.messages-container.mode-court .bubble.right {
+    background-color: var(--blue-bubble);
+    border-color: var(--blue-border);
+    border-bottom-right-radius: 3px;
+    align-self: flex-end;
+    text-align: right;
+}
+
+.messages-container.mode-court .bubble .msg-image {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+/* Scrollbar styling for bubbles and judge content */
+.messages-container.mode-court .bubbles-scroll::-webkit-scrollbar,
+.messages-container.mode-court .judge-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.messages-container.mode-court .bubbles-scroll::-webkit-scrollbar-track,
+.messages-container.mode-court .judge-content::-webkit-scrollbar-track {
+    background: rgba(139, 69, 19, 0.08);
+    border-radius: 3px;
+}
+
+.messages-container.mode-court .bubbles-scroll::-webkit-scrollbar-thumb,
+.messages-container.mode-court .judge-content::-webkit-scrollbar-thumb {
+    background: rgba(139, 69, 19, 0.25);
+    border-radius: 3px;
+}
+
+.messages-container.mode-court .bubbles-scroll::-webkit-scrollbar-thumb:hover,
+.messages-container.mode-court .judge-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 69, 19, 0.4);
+}
+
+@media (max-width: 980px) {
+    .messages-container.mode-court .center-stage {
+        flex: 0 0 240px;
+    }
+    .messages-container.mode-court .center-top {
+        width: 180px;
+    }
+    .messages-container.mode-court .side-panel {
+        max-width: 30%;
+    }
+}
+
+@media (max-width: 768px) {
+    .messages-container.mode-court .court-room {
+        flex-direction: column;
+        height: auto;
+    }
+    .messages-container.mode-court .side-panel {
+        max-width: 100%;
+        height: auto;
+    }
+    .messages-container.mode-court .bubbles-scroll {
+        max-height: 200px;
+    }
+    .messages-container.mode-court .center-stage {
+        flex: none;
+        width: 100%;
+    }
+    .messages-container.mode-court .center-top {
+        width: 100%;
+    }
+    .messages-container.mode-court .center-bottom {
+        max-height: 300px;
+    }
+}

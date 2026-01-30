@@ -1,0 +1,5 @@
+{
+  "name": "Cartoon Court Battle Stats",
+  "description": "A soft, cartoon-styled visualization of a court battle round counter and voting statistics using React, Tailwind, and Framer Motion.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,4 @@
+/* Backwards-compat entrypoint. New styles are split into three files. */
+@import url("./base.css");
+@import url("./public.css");
+@import url("./court.css");
