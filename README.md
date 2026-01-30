@@ -22,6 +22,8 @@ An AI-powered emotional mediation platform that helps couples communicate ration
 - Upload evidence such as chat screenshots
 - Receive objective analysis and mediation suggestions from the AI judge
 
+![情感法庭海报](./preview/img_0.jpg)
+
 ---
 
 ## 核心功能 | Key Features
